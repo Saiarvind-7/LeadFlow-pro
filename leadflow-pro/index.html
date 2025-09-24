@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadFlow Pro - HSR Motors</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #e9ecef;
+            background-color: #212529;
+        }
+        
+        .navbar {
+            background: #2b3035;
+            padding: 1rem 2rem;
+            color: #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #e9ecef;
+            border: 1px solid transparent;
+        }
+
+        .nav-tab:hover {
+            background: #343a40;
+        }
+
+        .nav-tab.active {
+            background: #e74c3c;
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(231, 76, 60, 0.4);
+        }
+
+        .container {
+            padding: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .screen {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            display: none;
+            color: #333;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Dashboard Styles */
+        h2, h3 {
+            color: #333;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #e74c3c;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #e74c3c;
+        }
+
+        .stat-label {
+            color: #333;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .chart-container {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2.5rem;
+        }
+
+        /* Lead Listing Styles */
+        .filters {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-size: 0.9rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        select, input {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            background: #f8f8f8;
+            color: #333;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .leads-table {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            color: #333;
+        }
+
+        th, td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f9f9f9;
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge, .priority-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-new { background: #e3f2fd; color: #1976d2; }
+        .status-contacted { background: #e8eaf6; color: #3f51b5; }
+        .status-qualified { background: #e8f5e9; color: #43a047; }
+        .status-not-interested { background: #ffebee; color: #e53935; }
+        .status-converted { background: #e1f5fe; color: #0288d1; }
+
+        .priority-high { background: #ffebee; color: #e53935; }
+        .priority-medium { background: #fff3e0; color: #fb8c00; }
+        .priority-low { background: #e8f5e9; color: #43a047; }
+
+        /* Lead Details Styles */
+        .lead-header {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .lead-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-section {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-section h3 {
+            margin-bottom: 1rem;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Lead Management Styles */
+        .management-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-section {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: #f8f8f8;
+            color: #333;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: #e74c3c;
+            color: white;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(231, 76, 60, 0.6);
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #555;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+            transform: translateY(-2px);
+        }
+
+        .activity-log {
+            max-height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .activity-item {
+            padding: 1rem;
+            border-left: 4px solid #e74c3c;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: #333;
+            margin-top: 0.25rem;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .table-action-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .table-action-btn:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">LeadFlow Pro - HSR Motors</div>
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showScreen('dashboard', this)">Dashboard</div>
+            <div class="nav-tab" onclick="showScreen('leads', this)">Lead Listing</div>
+            <div class="nav-tab" onclick="showScreen('details', this)">Lead Details</div>
+            <div class="nav-tab" onclick="showScreen('management', this)">Lead Management</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Dashboard Screen -->
+        <div id="dashboard" class="screen active">
+            <h2 style="margin-bottom: 2rem; color: #333; font-weight: 600;">Dashboard Overview</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">245</div>
+                    <div class="stat-label">Total Leads</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">67</div>
+                    <div class="stat-label">New Leads</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">123</div>
+                    <div class="stat-label">Contacted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Qualified</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">32</div>
+                    <div class="stat-label">Converted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24%</div>
+                    <div class="stat-label">Conversion Rate</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 style="margin-bottom: 1rem; font-weight: 600; color: #333;">Lead Sources Performance</h3>
+                <canvas id="leadSourceChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3 style="margin-bottom: 1rem; font-weight: 600; color: #333;">Monthly Lead Trends</h3>
+                <canvas id="monthlyTrendsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Lead Listing Screen -->
+        <div id="leads" class="screen">
+            <h2 style="margin-bottom: 2rem; color: #333; font-weight: 600;">Lead Listing</h2>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select>
+                        <option>All Status</option>
+                        <option>New</option>
+                        <option>Contacted</option>
+                        <option>Qualified</option>
+                        <option>Not Interested</option>
+                        <option>Converted</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Source</label>
+                    <select>
+                        <option>All Sources</option>
+                        <option>Facebook</option>
+                        <option>Google</option>
+                        <option>Website</option>
+                        <option>Twitter</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Priority</label>
+                    <select>
+                        <option>All Priority</option>
+                        <option>High</option>
+                        <option>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </div>
+                <div class="filter-group search-box">
+                    <label>Search</label>
+                    <input type="text" placeholder="Search by name, email, or phone...">
+                </div>
+            </div>
+
+            <div class="leads-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Contact</th>
+                            <th>Source</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Assigned To</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>John Smith</strong></td>
+                            <td>john@email.com<br>+91 9876543210</td>
+                            <td>Facebook</td>
+                            <td><span class="status-badge status-new">New</span></td>
+                            <td><span class="status-badge priority-high">High</span></td>
+                            <td>Sarah Johnson</td>
+                            <td>2 hours ago</td>
+                            <td><button class="table-action-btn" onclick="showScreen('details', this)">View</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Emma Wilson</strong></td>
+                            <td>emma.w@email.com<br>+91 9876543211</td>
+                            <td>Google</td>
+                            <td><span class="status-badge status-contacted">Contacted</span></td>
+                            <td><span class="status-badge priority-medium">Medium</span></td>
+                            <td>Mike Davis</td>
+                            <td>5 hours ago</td>
+                            <td><button class="table-action-btn" onclick="showScreen('details', this)">View</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>David Brown</strong></td>
+                            <td>david.brown@email.com<br>+91 9876543212</td>
+                            <td>Website</td>
+                            <td><span class="status-badge status-qualified">Qualified</span></td>
+                            <td><span class="status-badge priority-high">High</span></td>
+                            <td>Sarah Johnson</td>
+                            <td>1 day ago</td>
+                            <td><button class="table-action-btn" onclick="showScreen('details', this)">View</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lisa Anderson</strong></td>
+                            <td>lisa.a@email.com<br>+91 9876543213</td>
+                            <td>Twitter</td>
+                            <td><span class="status-badge status-not-interested">Not Interested</span></td>
+                            <td><span class="status-badge priority-low">Low</span></td>
+                            <td>Tom Wilson</td>
+                            <td>2 days ago</td>
+                            <td><button class="table-action-btn" onclick="showScreen('details', this)">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Lead Details Screen -->
+        <div id="details" class="screen">
+            <div class="lead-header">
+                <h2 style="margin-bottom: 1rem; color: #333; font-weight: 600;">Lead Details - SAI ARVIND</h2>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <span class="status-badge status-new">New Lead</span>
+                    <span class="status-badge priority-high">High Priority</span>
+                    <span style="color: #333; font-weight: 500;">Created: 2 hours ago</span>
+                </div>
+            </div>
+
+            <div class="lead-info-grid">
+                <div class="info-section">
+                    <h3>Contact Information</h3>
+                    <div class="info-item">
+                        <span class="info-label">Name:</span>
+                        <span>SAI ARVIND</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email:</span>
+                        <span>john@email.com</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Phone:</span>
+                        <span>+91 9876543210</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Location:</span>
+                        <span>Mumbai, Maharashtra</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Lead Information</h3>
+                    <div class="info-item">
+                        <span class="info-label">Source:</span>
+                        <span>Facebook Ad Campaign</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Interest:</span>
+                        <span>SUV, Budget: 15-20L</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Assigned To:</span>
+                        <span>Sarah Johnson</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Last Contact:</span>
+                        <span>Not contacted yet</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Customer Preferences</h3>
+                    <div class="info-item">
+                        <span class="info-label">Preferred Car Type:</span>
+                        <span>SUV</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Budget Range:</span>
+                        <span>₹15,00,000 - ₹20,00,000</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Preferred Contact:</span>
+                        <span>Phone Call</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Timeline:</span>
+                        <span>Within 2 weeks</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Activity Timeline</h3>
+                    <div class="activity-log">
+                        <div class="activity-item">
+                            <div><strong>Lead Created</strong></div>
+                            <div class="activity-time">2 hours ago</div>
+                            <div>Lead generated from Facebook ad campaign</div>
+                        </div>
+                        <div class="activity-item">
+                            <div><strong>Auto-Assignment</strong></div>
+                            <div class="activity-time">2 hours ago</div>
+                            <div>Assigned to Sarah Johnson based on location and expertise</div>
+                        </div>
+                        <div class="activity-item">
+                            <div><strong>Priority Set</strong></div>
+                            <div class="activity-time">2 hours ago</div>
+                            <div>Priority set to High based on budget and timeline</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <button class="btn btn-primary" onclick="showScreen('management', this)">Edit Lead</button>
+                <button class="btn btn-secondary">Call Customer</button>
+                <button class="btn btn-secondary">Send Email</button>
+                <button class="btn btn-secondary">Schedule Follow-up</button>
+            </div>
+        </div>
+
+        <!-- Lead Management Screen -->
+        <div id="management" class="screen">
+            <h2 style="margin-bottom: 2rem; color: #333; font-weight: 600;">Lead Management - SAI ARVIND</h2>
+            
+            <div class="management-grid">
+                <div class="form-section">
+                    <h3 style="margin-bottom: 1.5rem; color: #333; font-weight: 600;">Update Lead Information</h3>
+                    
+                    <div class="form-group">
+                        <label>Lead Status</label>
+                        <select>
+                            <option>New</option>
+                            <option>Contacted</option>
+                            <option>Qualified</option>
+                            <option>Not Interested</option>
+                            <option>Converted</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Priority Level</label>
+                        <select>
+                            <option>High</option>
+                            <option>Medium</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Assigned Sales Rep</label>
+                        <select>
+                            <option>Sarah Johnson</option>
+                            <option>Mike Davis</option>
+                            <option>Tom Wilson</option>
+                            <option>Lisa Chen</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Customer Interest</label>
+                        <input type="text" value="SUV, Budget: 15-20L" placeholder="Customer's interest and requirements">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Budget Range</label>
+                        <input type="text" value="₹15,00,000 - ₹20,00,000" placeholder="Customer's budget range">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Timeline</label>
+                        <select>
+                            <option>Within 1 week</option>
+                            <option selected>Within 2 weeks</option>
+                            <option>Within 1 month</option>
+                            <option>Within 3 months</option>
+                            <option>No rush</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea placeholder="Add notes about customer interaction, preferences, concerns, etc."></textarea>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button class="btn btn-primary">Save Changes</button>
+                        <button class="btn btn-secondary">Schedule Follow-up</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="form-section" style="margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1.5rem; color: #333; font-weight: 600;">Quick Actions</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <button class="btn btn-primary">📞 Call Customer</button>
+                            <button class="btn btn-primary">📧 Send Email</button>
+                            <button class="btn btn-primary">📅 Schedule Meeting</button>
+                            <button class="btn btn-secondary">🚗 Show Car Models</button>
+                            <button class="btn btn-secondary">💰 Send Quote</button>
+                            <button class="btn btn-secondary">📋 Create Follow-up Task</button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 style="margin-bottom: 1.5rem; color: #333; font-weight: 600;">Add Activity</h3>
+                        
+                        <div class="form-group">
+                            <label>Activity Type</label>
+                            <select>
+                                <option>Phone Call</option>
+                                <option>Email Sent</option>
+                                <option>Meeting</option>
+                                <option>Quote Sent</option>
+                                <option>Follow-up</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Next Follow-up Date</label>
+                            <input type="date">
+                        </div>
+
+                        <button class="btn btn-primary">Add Activity</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let leadSourceChart = null;
+        let monthlyTrendsChart = null;
+        
+        function showScreen(screenId, element) {
+            // Hide all screens
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+
+            // Show selected screen
+            document.getElementById(screenId).classList.add('active');
+
+            // Update nav tabs
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => tab.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            }
+
+            // Render charts if on dashboard screen
+            if (screenId === 'dashboard') {
+                renderCharts();
+            }
+        }
+
+        function renderCharts() {
+            // Destroy previous chart instances if they exist
+            if (leadSourceChart) {
+                leadSourceChart.destroy();
+            }
+            if (monthlyTrendsChart) {
+                monthlyTrendsChart.destroy();
+            }
+
+            // Lead Sources Performance Chart
+            const leadSourceCtx = document.getElementById('leadSourceChart').getContext('2d');
+            leadSourceChart = new Chart(leadSourceCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Facebook', 'Google', 'Website', 'Twitter', 'Referral'],
+                    datasets: [{
+                        label: 'Leads',
+                        data: [50, 65, 40, 25, 30],
+                        backgroundColor: '#e74c3c',
+                        borderColor: '#e74c3c',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(52, 58, 64, 0.1)'
+                            },
+                            ticks: {
+                                color: '#333'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(52, 58, 64, 0.1)'
+                            },
+                            ticks: {
+                                color: '#333'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Monthly Lead Trends Chart
+            const monthlyTrendsCtx = document.getElementById('monthlyTrendsChart').getContext('2d');
+            monthlyTrendsChart = new Chart(monthlyTrendsCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Leads Generated',
+                        data: [30, 45, 55, 60, 50, 67],
+                        borderColor: '#e74c3c',
+                        tension: 0.4,
+                        fill: true,
+                        backgroundColor: 'rgba(231, 76, 60, 0.2)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(52, 58, 64, 0.1)'
+                            },
+                            ticks: {
+                                color: '#333'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(52, 58, 64, 0.1)'
+                            },
+                            ticks: {
+                                color: '#333'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            showScreen('dashboard', document.querySelector('.nav-tab.active'));
+        });
+    </script>
+</body>
+</html>

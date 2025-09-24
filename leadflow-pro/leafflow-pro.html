@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - LeadFlow Pro</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+        .project-container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 2rem;
+        }
+        .project-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .project-description {
+            text-align: center;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        .app-frame {
+            border: none;
+            width: 100%;
+            height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="project-container">
+        <header class="project-header">
+            <h1>LeadFlow Pro - HSR Motors</h1>
+            <p>A business application for managing sales leads.</p>
+        </header>
+
+        <p class="project-description">
+            This project is a single-page business application designed to help employees of HSR Motors manage customer leads efficiently. It includes a dashboard for data visualization, a lead listing with filtering capabilities, and detailed management screens for updating lead information and logging interactions.
+        </p>
+
+        <!-- Your LeadFlow Pro code goes here -->
+        <!-- Start of the LeadFlow Pro application code -->
+        <iframe srcdoc='
+            <!DOCTYPE html>
+            <html lang=\"en\">
+            <head>
+                <meta charset=\"UTF-8\">
+                <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+                <title>LeadFlow Pro - HSR Motors</title>
+                <style>
+                    body { font-family: sans-serif; background-color: #f0f4f8; }
+                    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+                    .logo { font-size: 1.5rem; font-weight: bold; }
+                    .nav-tabs { display: flex; gap: 1rem; }
+                    .nav-tab { padding: 0.5rem 1rem; cursor: pointer; border-radius: 5px; }
+                    .nav-tab.active { background: #2196f3; color: #fff; }
+                    .container { padding: 2rem; max-width: 1200px; margin: auto; }
+                    .screen { display: none; padding: 2rem; background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+                    .screen.active { display: block; }
+                    .stats-grid, .lead-info-grid, .management-grid, .quick-actions { display: grid; gap: 1rem; }
+                    .stats-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+                    .lead-info-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+                    .management-grid { grid-template-columns: 2fr 1fr; }
+                    .stat-card, .info-section, .form-section { padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); background: #fff; }
+                    .stat-card { border-left: 4px solid #2196f3; }
+                    .stat-number { font-size: 2rem; font-weight: bold; color: #2196f3; }
+                    .status-badge, .priority-badge { padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.7rem; font-weight: bold; }
+                    .status-new { background: #e3f2fd; color: #1976d2; }
+                    .status-contacted { background: #e8eaf6; color: #3f51b5; }
+                    .status-qualified { background: #e8f5e9; color: #43a047; }
+                    .status-not-interested { background: #ffebee; color: #e53935; }
+                    .table-action-btn { background: #2196f3; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
+                </style>
+            </head>
+            <body>
+                <nav class=\"navbar\">
+                    <div class=\"logo\">LeadFlow Pro - HSR Motors</div>
+                    <div class=\"nav-tabs\">
+                        <div class=\"nav-tab active\" onclick=\"showScreen('dashboard', this)\">Dashboard</div>
+                        <div class=\"nav-tab\" onclick=\"showScreen('leads', this)\">Lead Listing</div>
+                        <div class=\"nav-tab\" onclick=\"showScreen('details', this)\">Lead Details</div>
+                        <div class=\"nav-tab\" onclick=\"showScreen('management', this)\">Lead Management</div>
+                    </div>
+                </nav>
+                <div class=\"container\">
+                    <!-- Dashboard Screen -->
+                    <div id=\"dashboard\" class=\"screen active\">
+                        <h2>Dashboard Overview</h2>
+                        <div class=\"stats-grid\">
+                            <div class=\"stat-card\"><div class=\"stat-number\">245</div><div class=\"stat-label\">Total Leads</div></div>
+                            <div class=\"stat-card\"><div class=\"stat-number\">67</div><div class=\"stat-label\">New Leads</div></div>
+                            <div class=\"stat-card\"><div class=\"stat-number\">123</div><div class=\"stat-label\">Contacted</div></div>
+                            <div class=\"stat-card\"><div class=\"stat-number\">89</div><div class=\"stat-label\">Qualified</div></div>
+                            <div class=\"stat-card\"><div class=\"stat-number\">32</div><div class=\"stat-label\">Converted</div></div>
+                            <div class=\"stat-card\"><div class=\"stat-number\">24%</div><div class=\"stat-label\">Conversion Rate</div></div>
+                        </div>
+                        <div class=\"chart-container\"><canvas id=\"leadSourceChart\"></canvas></div>
+                        <div class=\"chart-container\"><canvas id=\"monthlyTrendsChart\"></canvas></div>
+                    </div>
+                    <!-- Lead Listing Screen -->
+                    <div id=\"leads\" class=\"screen\">
+                        <h2>Lead Listing</h2>
+                        <div class=\"filters\">
+                            <select><option>All Status</option></select>
+                            <select><option>All Sources</option></select>
+                            <select><option>All Priority</option></select>
+                            <input type=\"text\" placeholder=\"Search...\">
+                        </div>
+                        <div class=\"leads-table\">
+                            <table>
+                                <thead><tr><th>Name</th><th>Contact</th><th>Status</th><th>Actions</th></tr></thead>
+                                <tbody>
+                                    <tr><td>John Smith</td><td>john@email.com</td><td><span class=\"status-badge status-new\">New</span></td><td><button class=\"table-action-btn\" onclick=\"showScreen('details', this)\">View</button></td></tr>
+                                    <tr><td>Emma Wilson</td><td>emma.w@email.com</td><td><span class=\"status-badge status-contacted\">Contacted</span></td><td><button class=\"table-action-btn\" onclick=\"showScreen('details', this)\">View</button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Lead Details Screen -->
+                    <div id=\"details\" class=\"screen\">
+                        <div class=\"lead-header\"><h2>Lead Details - SAI ARVIND</h2></div>
+                        <div class=\"lead-info-grid\">
+                            <div class=\"info-section\"><h3>Contact</h3><p>Name: SAI ARVIND</p><p>Email: john@email.com</p></div>
+                            <div class=\"info-section\"><h3>Lead Info</h3><p>Source: Facebook</p><p>Interest: SUV</p></div>
+                        </div>
+                    </div>
+                    <!-- Lead Management Screen -->
+                    <div id=\"management\" class=\"screen\">
+                        <h2>Lead Management - SAI ARVIND</h2>
+                        <div class=\"management-grid\">
+                            <div class=\"form-section\">
+                                <h3>Update Lead</h3>
+                                <div class=\"form-group\"><label>Status</label><select></select></div>
+                                <button class=\"btn-primary\">Save Changes</button>
+                            </div>
+                            <div class=\"form-section\">
+                                <h3>Quick Actions</h3>
+                                <button class=\"btn-primary\">Call</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>
+                <script>
+                    let leadSourceChart = null;
+                    let monthlyTrendsChart = null;
+                    function showScreen(screenId, element) {
+                        if (leadSourceChart) leadSourceChart.destroy();
+                        if (monthlyTrendsChart) monthlyTrendsChart.destroy();
+                        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                        document.getElementById(screenId).classList.add('active');
+                        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                        if (element) element.classList.add('active');
+                        if (screenId === 'dashboard') renderCharts();
+                    }
+                    function renderCharts() {
+                        const leadSourceCtx = document.getElementById('leadSourceChart').getContext('2d');
+                        leadSourceChart = new Chart(leadSourceCtx, { type: 'bar', data: { labels: ['Facebook', 'Google'], datasets: [{ label: 'Leads', data: [50, 65] }] } });
+                        const monthlyTrendsCtx = document.getElementById('monthlyTrendsChart').getContext('2d');
+                        monthlyTrendsChart = new Chart(monthlyTrendsCtx, { type: 'line', data: { labels: ['Jan', 'Feb', 'Mar'], datasets: [{ label: 'Leads Generated', data: [30, 45, 55], tension: 0.4 }] } });
+                    }
+                    document.addEventListener('DOMContentLoaded', () => showScreen('dashboard', document.querySelector('.nav-tab.active')));
+                </script>
+            </body>
+            </html>'
+            class="app-frame"></iframe>
+
+    </div>
+</body>
+</html>
+```
+
+### **Step 2: Link to the Project Page**
+
+Now, you just need to add a link on your main portfolio page to the new `leadflow-pro.html` file. This is usually done in your `index.html` or `portfolio.html` file.
+
+```html
+<!-- In your main portfolio HTML file -->
+<section id="projects">
+    <h2>My Projects</h2>
+    
+    <div class="project-card">
+        <h3>LeadFlow Pro - HSR Motors</h3>
+        <p>A business application for lead management.</p>
+        <a href="leadflow-pro.html" class="cta-button">View Project</a>
+    </div>
+
+    <!-- Other project cards here -->
+</section>
